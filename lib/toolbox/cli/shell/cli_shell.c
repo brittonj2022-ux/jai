@@ -213,8 +213,9 @@ void cli_shell_execute_command(CliShell* cli_shell, FuriString* command) {
         if(!(command_data.flags & CliCommandFlagParallelSafe)) {
             loader_locked = loader_lock(loader);
             if(!loader_locked) {
-                printf(ANSI_FG_RED
-                       "this command cannot be run while an application is open" ANSI_RESET);
+                printf(
+                    ANSI_FG_RED
+                    "this command cannot be run while an application is open" ANSI_RESET);
                 break;
             }
         }
@@ -442,7 +443,6 @@ static int32_t cli_shell_thread(void* context) {
 // ==========
 // Public API
 // ==========
-
 CliShell* cli_shell_alloc(
     CliShellMotd motd,
     void* context,
